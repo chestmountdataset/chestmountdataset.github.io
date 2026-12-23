@@ -104,26 +104,30 @@ at once. Who wore the unit was not recorded per recording, so there is no split 
 
 Five-fold cross-validation over all 69 test recordings, every kind of motion together: 63 with normal walking, 4 with
 backward walking and 2 with sidestepping. Errors are computed in the geo-referenced frame, without aligning the estimate
-to the ground truth.
+to the ground truth. The three test-only recordings are in no training set and have a row of their own.
 
 | Velocity source | Parameters | Velocity RMSE, outdoor / indoor (m/s) | Drift after 5 min, GT heading (m) | ATE / RTE, heading of the unit (m) |
 |---|---:|---:|---:|---:|
-| SR16, int8 (runs on the unit) | 67 k | 0.073 / 0.089 | 3.5 | 30.4 / 11.3 |
-| TCN40, int8 | 51 k | 0.072 / 0.087 | 3.1 | 30.5 / 11.3 |
-| RoNIN ResNet-18, retrained | 4.6 M | 0.070 / 0.083 | 4.2 | 30.2 / 11.2 |
-| RoNIN LSTM, retrained | 217 k | 0.106 / 0.113 | 3.7 | 31.0 / 11.4 |
-| RoNIN TCN, retrained | 540 k | 0.088 / 0.105 | 3.5 | 30.6 / 11.2 |
-| TLIO-style, retrained | 5.0 M | 0.101 / 0.131 | 5.2 | 30.9 / 11.3 |
+| SR16, int8 (runs on the unit) | 67 k | 0.072 / 0.089 | 3.9 | 30.5 / 11.3 |
+| TCN40, int8 | 51 k | 0.071 / 0.087 | 3.6 | 30.4 / 11.3 |
+| RoNIN ResNet-18, retrained | 4.6 M | 0.068 / 0.085 | 4.3 | 30.5 / 11.2 |
+| RoNIN LSTM, retrained | 217 k | 0.100 / 0.118 | 4.3 | 30.8 / 11.3 |
+| RoNIN TCN, retrained | 540 k | 0.090 / 0.108 | 3.3 | 30.7 / 11.3 |
+| TLIO-style, retrained | 5.0 M | 0.111 / 0.130 | 5.2 | 30.9 / 11.4 |
 | RoNIN ResNet-18, published weights | 4.6 M | 0.237 / 0.218 | 13.1 | 34.2 / 12.9 |
 | Step-based dead reckoning of the unit | n/a | 0.142 / 0.190 | 6.7 | 38.9 / 14.2 (66 recordings) |
+| SR16, int8, on the three test-only recordings | 67 k | – / 0.086 | 5.2 | 12.4 / 8.3 |
 
 The step-based row has 66 recordings: the unit counted too few steps in two normal and one sidestepping recording. Drift
 is the median over the 49 recordings in which every source reaches the 5-minute mark. ATE and RTE follow the RoNIN
 code (RTE over 60 s): the start position and the initial heading come from the ground truth, the heading after that
-from the unit; they are the mean over recordings; RMSE is the median over recordings.
+from the unit; they are the mean over recordings; RMSE is the median over recordings. The int8 networks are calibrated on
+all recordings of the training part of each fold. The last row is over three recordings of two walks, too few to rank
+the networks on.
 
-On the backward and sidestepping walks alone, the step-based dead reckoning is 253 and 76 m off after five minutes and
-the retrained networks 5 to 15 m (SR16: 12 and 9 m), against 3 to 5 m in normal walking (ground-truth heading). Recordings with a rotated
+On the backward and sidestepping walks alone, the step-based dead reckoning is 253 and 68 m off after five minutes and
+the retrained networks 4 to 19 m (SR16: 10 and 11 m), against 3 to 5 m in normal walking (ground-truth heading). These
+are three backward and two sidestepping walks, too few to rank the networks on. Recordings with a rotated
 unit are training-only and not part of the table.
 
 ## ChestNav: navigation on the chest unit
@@ -212,6 +216,7 @@ Questions, problems with the data and corrections: please open an [issue](https:
 
 ## Changelog
 
+- **23 Dec 2026.** Benchmark rerun on the 143-recording content, with a row for the three test-only recordings.
 - **23 Dec 2026.** Video of a live walk from outdoors over several floors, and the track of its map filter floor by floor, added to the ChestNav section.
 - **23 Dec 2026.** Content updated to 143 recordings: two walks of December 2026 added as test only (a roofed market, a
   new wearer). The benchmark will be rerun on this content.

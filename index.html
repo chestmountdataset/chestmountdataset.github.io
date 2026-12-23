@@ -84,8 +84,8 @@
       <div><dt>Ground-truth time</dt><dd>36.3&nbsp;h</dd><span>Oct 2025 to Dec 2026</span></div>
       <div><dt>Recorded distance</dt><dd>131&nbsp;km</dd><span>median recording 13 min, 0.75 km</span></div>
       <div><dt>Buildings</dt><dd>4</dd><span>and a roofed market; 2 to 8 floors per walk</span></div>
-      <div><dt>Door crossings</dt><dd>94</dd><span>51 entries, 43 exits</span></div>
-      <div><dt>Floor changes</dt><dd>143</dd><span>stairs and elevators</span></div>
+      <div><dt>Door crossings</dt><dd>101</dd><span>55 entries, 46 exits</span></div>
+      <div><dt>Floor changes</dt><dd>148</dd><span>stairs and elevators</span></div>
     </dl>
   </div>
 </section>
@@ -281,34 +281,37 @@
 <section id="benchmark">
   <div class="wrap">
     <h2>Benchmark</h2>
-    <p>Five-fold cross-validation over all 69 test recordings, every kind of motion together: 63 with normal walking, 4 with backward walking and 2 with sidestepping. Errors are computed in the geo-referenced frame, without aligning the estimate to the ground truth.</p>
+    <p>Five-fold cross-validation over all 69 test recordings, every kind of motion together: 63 with normal walking, 4 with backward walking and 2 with sidestepping. Errors are computed in the geo-referenced frame, without aligning the estimate to the ground truth. The three test-only recordings are in no training set and have a row of their own.</p>
     <div class="tablewrap">
     <table class="bench">
       <thead>
         <tr><th>Velocity source</th><th class="num">Parameters</th><th class="num">Velocity RMSE<br><span class="muted">outdoor / indoor, m/s</span></th><th class="num">Drift after 5 min<br><span class="muted">GT heading, m</span></th><th class="num">ATE / RTE<br><span class="muted">heading of the unit, m</span></th></tr>
       </thead>
       <tbody>
-        <tr><td>SR16, int8 <span class="tag">runs on the unit</span></td><td class="num">67 k</td><td class="num">0.073 / 0.089</td><td class="num">3.5</td><td class="num">30.4 / 11.3</td></tr>
-        <tr><td>TCN40, int8</td><td class="num">51 k</td><td class="num">0.072 / 0.087</td><td class="num">3.1</td><td class="num">30.5 / 11.3</td></tr>
-        <tr><td>RoNIN ResNet-18, retrained</td><td class="num">4.6 M</td><td class="num">0.070 / 0.083</td><td class="num">4.2</td><td class="num">30.2 / 11.2</td></tr>
-        <tr><td>RoNIN LSTM, retrained</td><td class="num">217 k</td><td class="num">0.106 / 0.113</td><td class="num">3.7</td><td class="num">31.0 / 11.4</td></tr>
-        <tr><td>RoNIN TCN, retrained</td><td class="num">540 k</td><td class="num">0.088 / 0.105</td><td class="num">3.5</td><td class="num">30.6 / 11.2</td></tr>
-        <tr><td>TLIO-style, retrained</td><td class="num">5.0 M</td><td class="num">0.101 / 0.131</td><td class="num">5.2</td><td class="num">30.9 / 11.3</td></tr>
+        <tr><td>SR16, int8 <span class="tag">runs on the unit</span></td><td class="num">67 k</td><td class="num">0.072 / 0.089</td><td class="num">3.9</td><td class="num">30.5 / 11.3</td></tr>
+        <tr><td>TCN40, int8</td><td class="num">51 k</td><td class="num">0.071 / 0.087</td><td class="num">3.6</td><td class="num">30.4 / 11.3</td></tr>
+        <tr><td>RoNIN ResNet-18, retrained</td><td class="num">4.6 M</td><td class="num">0.068 / 0.085</td><td class="num">4.3</td><td class="num">30.5 / 11.2</td></tr>
+        <tr><td>RoNIN LSTM, retrained</td><td class="num">217 k</td><td class="num">0.100 / 0.118</td><td class="num">4.3</td><td class="num">30.8 / 11.3</td></tr>
+        <tr><td>RoNIN TCN, retrained</td><td class="num">540 k</td><td class="num">0.090 / 0.108</td><td class="num">3.3</td><td class="num">30.7 / 11.3</td></tr>
+        <tr><td>TLIO-style, retrained</td><td class="num">5.0 M</td><td class="num">0.111 / 0.130</td><td class="num">5.2</td><td class="num">30.9 / 11.4</td></tr>
       </tbody>
       <tbody class="group">
         <tr><td>RoNIN ResNet-18, published weights</td><td class="num">4.6 M</td><td class="num">0.237 / 0.218</td><td class="num">13.1</td><td class="num">34.2 / 12.9</td></tr>
         <tr><td>Step-based dead reckoning of the unit</td><td class="num">n/a</td><td class="num">0.142 / 0.190</td><td class="num">6.7</td><td class="num">38.9 / 14.2 <sup>a</sup></td></tr>
       </tbody>
+      <tbody class="group">
+        <tr><td>SR16, int8, on the three test-only recordings</td><td class="num">67 k</td><td class="num">– / 0.086</td><td class="num">5.2</td><td class="num">12.4 / 8.3</td></tr>
+      </tbody>
     </table>
     </div>
-    <p class="note"><sup>a</sup> On 66 recordings: the unit counted too few steps in two normal and one sidestepping recording. Drift is the median over the 49 recordings in which every source reaches the 5-minute mark. ATE and RTE follow the RoNIN code (RTE over 60&nbsp;s): the start position and the initial heading come from the ground truth, the heading after that from the unit; they are the mean over recordings; RMSE is the median over recordings.</p>
+    <p class="note"><sup>a</sup> On 66 recordings: the unit counted too few steps in two normal and one sidestepping recording. Drift is the median over the 49 recordings in which every source reaches the 5-minute mark. ATE and RTE follow the RoNIN code (RTE over 60&nbsp;s): the start position and the initial heading come from the ground truth, the heading after that from the unit; they are the mean over recordings; RMSE is the median over recordings. The int8 networks are calibrated on all recordings of the training part of each fold. The last row is over three recordings of two walks, too few to rank the networks on.</p>
     <div class="cols3">
       <article class="card"><h3>Heading limits the accuracy</h3><p>With the heading of the unit the trajectory error is about 30&nbsp;m, whichever trained network gives the velocity. The drift after five minutes, computed with the ground-truth heading, is what separates the networks.</p></article>
-      <article class="card"><h3>Published weights do not transfer</h3><p>A network trained on phone data has a velocity RMSE of 0.237&nbsp;m/s outdoors, against 0.070&nbsp;m/s after retraining on this data. Data from the unit itself are needed.</p></article>
-      <article class="card"><h3>A small network is close</h3><p>A 67 k-parameter network is within 0.005&nbsp;m/s of a ResNet-18 with 69 times more parameters, and fits a microcontroller.</p></article>
+      <article class="card"><h3>Published weights do not transfer</h3><p>A network trained on phone data has a velocity RMSE of 0.237&nbsp;m/s outdoors, against 0.068&nbsp;m/s after retraining on this data. Data from the unit itself are needed.</p></article>
+      <article class="card"><h3>A small network is close</h3><p>A 67 k-parameter network is within 0.007&nbsp;m/s of a ResNet-18 with 69 times more parameters, and fits a microcontroller.</p></article>
     </div>
 
-    <p class="note">On the backward and sidestepping walks alone, the step-based dead reckoning is 253 and 76&nbsp;m off after five minutes with the ground-truth heading, and the retrained networks 5 to 15&nbsp;m (SR16: 12 and 9&nbsp;m), against 3 to 5&nbsp;m in normal walking. Recordings with a rotated unit are training-only and not part of the table.</p>
+    <p class="note">On the backward and sidestepping walks alone, the step-based dead reckoning is 253 and 68&nbsp;m off after five minutes with the ground-truth heading, and the retrained networks 4 to 19&nbsp;m (SR16: 10 and 11&nbsp;m), against 3 to 5&nbsp;m in normal walking. These are three backward and two sidestepping walks, too few to rank the networks on. Recordings with a rotated unit are training-only and not part of the table.</p>
   </div>
 </section>
 
@@ -430,6 +433,7 @@
     </ul>
     <h3>Changelog</h3>
     <ul class="log">
+      <li><time datetime="2026-12-23">23 Dec 2026</time> Benchmark rerun on the 143-recording content, with a row for the three test-only recordings.</li>
       <li><time datetime="2026-12-23">23 Dec 2026</time> Video of a live walk from outdoors over several floors, and the track of its map filter floor by floor, added to the ChestNav section.</li>
       <li><time datetime="2026-12-23">23 Dec 2026</time> Content updated to 143 recordings: two walks of December 2026 added as test only (a roofed market, a new wearer). The benchmark will be rerun on this content.</li>
       <li><time datetime="2026-12-23">23 Dec 2026</time> Photos of the chest mount, receiver models, comparison of the reference with a phone tracker, and a section on ChestNav. Page moved to chestmountdataset.github.io.</li>
