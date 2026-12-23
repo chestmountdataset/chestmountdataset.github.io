@@ -106,20 +106,21 @@ Five-fold cross-validation over all 69 test recordings, every kind of motion tog
 backward walking and 2 with sidestepping. Errors are computed in the geo-referenced frame, without aligning the estimate
 to the ground truth.
 
-| Velocity source | Parameters | Velocity RMSE, outdoor / indoor (m/s) | Drift after 5 min, GT heading (m) | ATE / RTE, heading of the unit (m) | ATE / RTE, GT heading (m) |
-|---|---:|---:|---:|---:|---:|
-| SR16, int8 (runs on the unit) | 67 k | 0.073 / 0.089 | 3.5 | 30.4 / 11.3 | 4.84 / 1.60 |
-| TCN40, int8 | 51 k | 0.072 / 0.087 | 3.1 | 30.5 / 11.3 | 4.76 / 1.55 |
-| RoNIN ResNet-18, retrained | 4.6 M | 0.070 / 0.083 | 4.2 | 30.2 / 11.2 | 4.79 / 1.55 |
-| RoNIN LSTM, retrained | 217 k | 0.106 / 0.113 | 3.7 | 31.0 / 11.4 | 4.45 / 1.54 |
-| RoNIN TCN, retrained | 540 k | 0.088 / 0.105 | 3.5 | 30.6 / 11.2 | 4.13 / 1.38 |
-| TLIO-style, retrained | 5.0 M | 0.101 / 0.131 | 5.2 | 30.9 / 11.3 | 6.17 / 1.98 |
-| RoNIN ResNet-18, published weights | 4.6 M | 0.237 / 0.218 | 13.1 | 34.2 / 12.9 | 13.3 / 5.06 |
-| Step-based dead reckoning of the unit | n/a | 0.142 / 0.190 | 6.7 | 38.9 / 14.2 (66 recordings) | 17.2 / 5.99 |
+| Velocity source | Parameters | Velocity RMSE, outdoor / indoor (m/s) | Drift after 5 min, GT heading (m) | ATE / RTE, heading of the unit (m) |
+|---|---:|---:|---:|---:|
+| SR16, int8 (runs on the unit) | 67 k | 0.073 / 0.089 | 3.5 | 30.4 / 11.3 |
+| TCN40, int8 | 51 k | 0.072 / 0.087 | 3.1 | 30.5 / 11.3 |
+| RoNIN ResNet-18, retrained | 4.6 M | 0.070 / 0.083 | 4.2 | 30.2 / 11.2 |
+| RoNIN LSTM, retrained | 217 k | 0.106 / 0.113 | 3.7 | 31.0 / 11.4 |
+| RoNIN TCN, retrained | 540 k | 0.088 / 0.105 | 3.5 | 30.6 / 11.2 |
+| TLIO-style, retrained | 5.0 M | 0.101 / 0.131 | 5.2 | 30.9 / 11.3 |
+| RoNIN ResNet-18, published weights | 4.6 M | 0.237 / 0.218 | 13.1 | 34.2 / 12.9 |
+| Step-based dead reckoning of the unit | n/a | 0.142 / 0.190 | 6.7 | 38.9 / 14.2 (66 recordings) |
 
 The step-based row has 66 recordings: the unit counted too few steps in two normal and one sidestepping recording. Drift
-is the median over the 49 recordings in which every source reaches the 5-minute mark. ATE and RTE follow the definition
-of the RoNIN code (RTE over 60 s), as the mean over recordings; RMSE is the median over recordings.
+is the median over the 49 recordings in which every source reaches the 5-minute mark. ATE and RTE follow the RoNIN
+code (RTE over 60 s): the start position and the initial heading come from the ground truth, the heading after that
+from the unit; they are the mean over recordings; RMSE is the median over recordings.
 
 On the backward and sidestepping walks alone, the step-based dead reckoning is 253 and 76 m off after five minutes and
 the retrained networks 5 to 15 m (SR16: 12 and 9 m), against 3 to 5 m in normal walking (ground-truth heading). Recordings with a rotated
@@ -162,7 +163,8 @@ floor: over seven walks scored this way the medians are 3.7 m for the network an
 Video: [a live walk from outdoors over several floors](assets/video/chestnav_live_walk.mp4) (2 min 51 s at 4× speed,
 22 MB). The unit computes the velocity and sends it over the mobile network; a server runs the map filter and a phone
 shows the position on the floor plan. Faces and place names are blurred. The walk has no marked points, so no error is
-counted for it.
+counted for it. The track of the map filter in this walk, floor by floor and coloured by walking style:
+[assets/img/chestnav_live_walk_track.png](assets/img/chestnav_live_walk_track.png).
 
 ## Download
 
@@ -210,7 +212,7 @@ Questions, problems with the data and corrections: please open an [issue](https:
 
 ## Changelog
 
-- **23 Dec 2026.** Video of a live walk from outdoors over several floors added to the ChestNav section.
+- **23 Dec 2026.** Video of a live walk from outdoors over several floors, and the track of its map filter floor by floor, added to the ChestNav section.
 - **23 Dec 2026.** Content updated to 143 recordings: two walks of December 2026 added as test only (a roofed market, a
   new wearer). The benchmark will be rerun on this content.
 - **23 Dec 2026.** Photos of the chest mount, receiver models, comparison of the reference with a phone tracker, and a
