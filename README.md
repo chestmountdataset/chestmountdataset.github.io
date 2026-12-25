@@ -14,24 +14,24 @@ microcontroller of the unit.
 
 | | |
 |---|---|
-| Recordings | 143, from 13 units |
-| Ground-truth time | 36.3 h, on 63 days between October 2025 and December 2026 |
-| Recorded distance | 131 km (median recording 13 min, 0.75 km) |
-| Outdoor | 109 recordings, 24.6 h, 89.5 km |
+| Recordings | 123, from 18 units |
+| Ground-truth time | 25.1 h, on 43 days between October 2025 and December 2026 |
+| Recorded distance | 102 km (median recording 8 min, 0.57 km) |
+| Outdoor | 89 recordings, 13.4 h, 60.6 km |
 | Indoor and mixed | 34 recordings, 11.7 h, 41.6 km |
 | Buildings | 4, with 2 to 8 floors per walk, and a roofed market |
 | Door crossings | 101 (55 entries, 46 exits) |
 | Floor changes | 148, by stairs and elevators |
-| Labelled subsets | backward walking, sidestepping, unit rotated by 90° or 180°, walks recorded by 2 or 3 units at once |
+| Labelled subsets | running (24 recordings of three people), backward walking, sidestepping, unit rotated by 90° or 180°, walks recorded by 2 or 3 units at once |
 
-Hours and distance are summed over the recordings. On 16 walks two or three units recorded the same route at the same
-time (34 recordings), so the recorded distance is not the distance walked.
+Hours and distance are summed over the recordings. On 18 walks two or three units recorded the same route at the same
+time (45 recordings), so the recorded distance is not the distance walked.
 
 ## The device
 
 <img src="assets/img/rig_worn_crop.jpg" alt="The chest mount as worn: reference receiver with two GNSS antennas, unit clipped above it" width="360"> <img src="assets/img/rig_table.jpg" alt="Front view of the chest mount on a table" width="360">
 
-The unit is a KTag: a tag built around an ESP32-S3 microcontroller and worn on the chest. All 13 units carry the same
+The unit is a KTag: a tag built around an ESP32-S3 microcontroller and worn on the chest. All 18 units carry the same
 inertial, magnetic and pressure sensors. Its GNSS receiver is a u-blox NEO-F10N. The units that record the outdoor
 reference carry a u-blox ZED-F9P RTK module in its place; they only collect data, and ChestNav runs on units with the
 NEO-F10N. On walks that enter buildings the unit is clipped above the Vision-RTK 2 reference on one chest mount
@@ -41,7 +41,7 @@ NEO-F10N. On walks that enter buildings the unit is clipped above the Vision-RTK
 
 | Stream | Source | Rate |
 |---|---|---|
-| Acceleration, angular rate | Bosch BHI360 | 100 Hz (200 Hz in 18 recordings) |
+| Acceleration, angular rate | Bosch BHI360 | 100 Hz (200 Hz in 31 recordings) |
 | Magnetic field | Bosch BMM350 | 30 to 50 Hz |
 | Pressure | Bosch BMP581 | 12.5 Hz |
 | Consumer GNSS | u-blox NEO-F10N of the unit; for units with the RTK module, a phone carried by the wearer | 1 Hz |
@@ -49,7 +49,7 @@ NEO-F10N. On walks that enter buildings the unit is clipped above the Vision-RTK
 | Reference, outdoor | u-blox ZED-F9P (RTK), antenna on a chest unit | 1 Hz |
 | Reference, indoor | Fixposition Vision-RTK 2, on the same chest mount as the unit | logged by the unit |
 
-The consumer GNSS is a recorded stream and never part of the ground truth. 133 of the 143 recordings have it: 99 from
+The consumer GNSS is a recorded stream and never part of the ground truth. 86 of the 123 recordings have it: 52 from
 a phone and 34 from the unit.
 
 ### File format
@@ -70,8 +70,9 @@ motion, mount and role of every recording.
 
 ## Ground truth
 
-**Outdoors** the reference is built from fixed RTK epochs. Over the 109 outdoor recordings, RTK is fixed in 90.4% of the
-epochs between the first and the last fix, with a median of 98.6% per recording.
+**Outdoors** the reference is built from fixed RTK epochs. Stretches of more than 30 s without a fix are not part of the dataset. Over the 89
+outdoor recordings, RTK is fixed in 97.6% of the epochs, with a median of 99.2% per recording; where two or three RTK
+units were worn together, a fix of any of them counts.
 
 **Indoors** the reference is the position of the RTK and visual-inertial receiver on the chest mount: an RTK fix under
 open sky, then the same frame inside. It was compared with a phone tracker at points marked on the floor plan.
@@ -93,42 +94,40 @@ stairwells, while the reference keeps one frame through doors, stairwells and fl
 
 | | Recordings | Hours | km |
 |---|---:|---:|---:|
-| Test (five-fold cross-validation) | 69 | 15.9 | 57.1 |
-| Test only (in no training set: a roofed market, a new wearer) | 3 | 1.9 | 7.3 |
-| Training only | 71 | 18.5 | 66.7 |
+| Test (five-fold cross-validation) | 73 | 12.6 | 46.4 |
+| Test only (in no training set: a roofed market, a new wearer, a third runner) | 11 | 3.0 | 13.7 |
+| Training only | 39 | 9.5 | 42.0 |
 
 Folds are grouped over collection days and multi-unit walks, so a route walked on one day is never in training and test
-at once. Who wore the unit was not recorded per recording, so there is no split by person.
+at once. The running recordings are from one afternoon: two runners are in the training sets and the third runner is
+test only. Who wore the unit was not recorded per recording, so there is no split by person.
 
 ## Benchmark
 
-Five-fold cross-validation over all 69 test recordings, every kind of motion together: 63 with normal walking, 4 with
-backward walking and 2 with sidestepping. Errors are computed in the geo-referenced frame, without aligning the estimate
-to the ground truth. The three test-only recordings are in no training set and have a row of their own.
+Five-fold cross-validation over the 73 recordings of the folds, every kind of motion together: 67 with normal walking,
+4 with backward walking and 2 with sidestepping. Errors are computed in the geo-referenced frame, without aligning the
+estimate to the ground truth. The 11 test-only recordings are in no training set and have rows of their own.
+
+**The networks are being retrained on the 123 recordings described above; the numbers (TBD) are filled in when training
+and testing are finished.**
 
 | Velocity source | Parameters | Velocity RMSE, outdoor / indoor (m/s) | Drift after 5 min, GT heading (m) | ATE / RTE, heading of the unit (m) |
 |---|---:|---:|---:|---:|
-| SR16, int8 (runs on the unit) | 67 k | 0.072 / 0.089 | 3.9 | 30.5 / 11.3 |
-| TCN40, int8 | 51 k | 0.071 / 0.087 | 3.6 | 30.4 / 11.3 |
-| RoNIN ResNet-18, retrained | 4.6 M | 0.068 / 0.085 | 4.3 | 30.5 / 11.2 |
-| RoNIN LSTM, retrained | 217 k | 0.100 / 0.118 | 4.3 | 30.8 / 11.3 |
-| RoNIN TCN, retrained | 540 k | 0.090 / 0.108 | 3.3 | 30.7 / 11.3 |
-| TLIO-style, retrained | 5.0 M | 0.111 / 0.130 | 5.2 | 30.9 / 11.4 |
-| RoNIN ResNet-18, published weights | 4.6 M | 0.237 / 0.218 | 13.1 | 34.2 / 12.9 |
-| Step-based dead reckoning of the unit | n/a | 0.142 / 0.190 | 6.7 | 38.9 / 14.2 (66 recordings) |
-| SR16, int8, on the three test-only recordings | 67 k | – / 0.086 | 5.2 | 12.4 / 8.3 |
+| SR16, int8 (runs on the unit) | 67 k | TBD | TBD | TBD |
+| TCN40, int8 | 51 k | TBD | TBD | TBD |
+| RoNIN ResNet-18, retrained | 4.6 M | TBD | TBD | TBD |
+| RoNIN LSTM, retrained | 217 k | TBD | TBD | TBD |
+| RoNIN TCN, retrained | 540 k | TBD | TBD | TBD |
+| TLIO-style, retrained | 5.0 M | TBD | TBD | TBD |
+| RoNIN ResNet-18, published weights | 4.6 M | TBD | TBD | TBD |
+| Step-based dead reckoning of the unit | n/a | TBD | TBD | TBD |
+| SR16, int8, on the three walking test-only recordings | 67 k | TBD | TBD | TBD |
+| SR16, int8, on the eight running test-only recordings | 67 k | TBD | TBD | TBD |
 
-The step-based row has 66 recordings: the unit counted too few steps in two normal and one sidestepping recording. Drift
-is the median over the 49 recordings in which every source reaches the 5-minute mark. ATE and RTE follow the RoNIN
+Drift is the median over the recordings in which every source reaches the 5-minute mark. ATE and RTE follow the RoNIN
 code (RTE over 60 s): the start position and the initial heading come from the ground truth, the heading after that
 from the unit; they are the mean over recordings; RMSE is the median over recordings. The int8 networks are calibrated on
-all recordings of the training part of each fold. The last row is over three recordings of two walks, too few to rank
-the networks on.
-
-On the backward and sidestepping walks alone, the step-based dead reckoning is 253 and 68 m off after five minutes and
-the retrained networks 4 to 19 m (SR16: 10 and 11 m), against 3 to 5 m in normal walking (ground-truth heading). These
-are three backward and two sidestepping walks, too few to rank the networks on. Recordings with a rotated
-unit are training-only and not part of the table.
+all recordings of the training part of each fold.
 
 ## ChestNav: navigation on the chest unit
 
@@ -174,7 +173,7 @@ counted for it. The track of the map filter in this walk, floor by floor and col
 
 | Version | Content | Status | Link |
 |---|---|---|---|
-| **1.0** | The dataset described above: 143 recordings, raw streams, ground truth with quality flags, building maps, roles and folds | in preparation, released with the paper | to be announced |
+| **1.0** | The dataset described above: 123 recordings, raw streams, ground truth with quality flags, building maps, roles and folds | in preparation, released with the paper | to be announced |
 
 **Licence.** To be stated with version 1.0. Until then, please ask before redistributing the data.
 
@@ -216,6 +215,7 @@ Questions, problems with the data and corrections: please open an [issue](https:
 
 ## Changelog
 
+- **25 Dec 2026.** Content set to 123 recordings (25.1 h), with running recordings of three people. The benchmark numbers are filled in after retraining on this content.
 - **23 Dec 2026.** Benchmark rerun on the 143-recording content, with a row for the three test-only recordings.
 - **23 Dec 2026.** Video of a live walk from outdoors over several floors, and the track of its map filter floor by floor, added to the ChestNav section.
 - **23 Dec 2026.** Content updated to 143 recordings: two walks of December 2026 added as test only (a roofed market, a

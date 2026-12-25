@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chest-Mount RTK Pedestrian Navigation Dataset</title>
-<meta name="description" content="A pedestrian inertial dataset recorded with a low-cost chest-worn unit: 143 recordings, 36 hours, with one geo-referenced ground-truth trajectory that continues from outdoors through building entrances and whose accuracy is measured on the recorded routes. With ChestNav, a navigation system that runs on the unit.">
+<meta name="description" content="A pedestrian inertial dataset recorded with a low-cost chest-worn unit: 123 recordings, 25 hours, with one geo-referenced ground-truth trajectory that continues from outdoors through building entrances and whose accuracy is measured on the recorded routes. With ChestNav, a navigation system that runs on the unit.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chest-Mount RTK Pedestrian Navigation Dataset">
-<meta property="og:description" content="143 recordings, 36 h with a chest-worn inertial unit. Geo-referenced ground truth from outdoors into buildings, with measured accuracy.">
+<meta property="og:description" content="123 recordings, 25 h with a chest-worn inertial unit. Geo-referenced ground truth from outdoors into buildings, with measured accuracy.">
 <meta property="og:url" content="https://chestmountdataset.github.io/">
 <meta property="og:image" content="https://chestmountdataset.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Chest-Mount RTK Pedestrian Navigation Dataset",
-  "description": "Pedestrian inertial navigation dataset recorded with a low-cost chest-worn unit (IMU, magnetometer, barometer, consumer GNSS). 143 recordings, 36 hours, outdoors, through the entrances of four multi-floor buildings and through a roofed market. The ground truth is one geo-referenced (WGS84) trajectory from RTK-GNSS outdoors and an RTK and visual-inertial reference indoors, with its accuracy measured on the recorded routes.",
+  "description": "Pedestrian inertial navigation dataset recorded with a low-cost chest-worn unit (IMU, magnetometer, barometer, consumer GNSS). 123 recordings, 25 hours, outdoors, through the entrances of four multi-floor buildings and through a roofed market. The ground truth is one geo-referenced (WGS84) trajectory from RTK-GNSS outdoors and an RTK and visual-inertial reference indoors, with its accuracy measured on the recorded routes.",
   "keywords": ["pedestrian inertial navigation", "map-aided particle filter", "embedded systems", "inertial odometry", "pedestrian dead reckoning", "RTK-GNSS", "ground truth", "wearable sensors", "indoor positioning", "seamless positioning"],
   "url": "https://chestmountdataset.github.io/",
   "isAccessibleForFree": true,
@@ -70,19 +70,19 @@
       <p class="status"><span class="dot" aria-hidden="true"></span>Version 1.0 is in preparation together with the paper. Figures on this page describe that version and may still change.</p>
     </div>
     <figure class="mapcard">
-      <div class="viz" id="map" role="img" aria-label="Map of the reference trajectories of 112 walks on and around the campus"></div>
+      <div class="viz" id="map" role="img" aria-label="Map of the reference trajectories of 68 walks on and around the campus"></div>
       <figcaption>
         <span class="legend"><i class="sw s1"></i>Outdoor</span>
         <span class="legend"><i class="sw s2"></i>Indoor and mixed</span>
-        <span class="muted">Reference trajectories of 112 of the 125 walks. Hover a line for the walk.</span>
+        <span class="muted">Reference trajectories of 68 of the 80 walks. Hover a line for the walk.</span>
       </figcaption>
     </figure>
   </div>
   <div class="wrap">
     <dl class="tiles" aria-label="Key figures">
-      <div><dt>Recordings</dt><dd>143</dd><span>13 units, 63 days</span></div>
-      <div><dt>Ground-truth time</dt><dd>36.3&nbsp;h</dd><span>Oct 2025 to Dec 2026</span></div>
-      <div><dt>Recorded distance</dt><dd>131&nbsp;km</dd><span>median recording 13 min, 0.75 km</span></div>
+      <div><dt>Recordings</dt><dd>123</dd><span>18 units, 43 days</span></div>
+      <div><dt>Ground-truth time</dt><dd>25.1&nbsp;h</dd><span>Oct 2025 to Dec 2026</span></div>
+      <div><dt>Recorded distance</dt><dd>102&nbsp;km</dd><span>median recording 8 min, 0.57 km</span></div>
       <div><dt>Buildings</dt><dd>4</dd><span>and a roofed market; 2 to 8 floors per walk</span></div>
       <div><dt>Door crossings</dt><dd>101</dd><span>55 entries, 46 exits</span></div>
       <div><dt>Floor changes</dt><dd>148</dd><span>stairs and elevators</span></div>
@@ -104,7 +104,7 @@
       </article>
       <article class="card">
         <h3>A reference that was checked</h3>
-        <p>Outdoors RTK is fixed in 90.4% of the epochs. Indoors the reference was compared with a phone tracker at points marked on a floor plan, and every sample carries a quality flag.</p>
+        <p>Outdoors RTK is fixed in 97.6% of the epochs. Indoors the reference was compared with a phone tracker at points marked on a floor plan, and every sample carries a quality flag.</p>
       </article>
     </div>
     <p class="note">The chest is a scope set by the application: field workers and first responders carry equipment on the torso and keep their hands free. The dataset makes no claim that the chest is a better place for inertial odometry than a hand or a pocket, and nothing here transfers to other placements without new data.</p>
@@ -146,7 +146,7 @@
         <tr><td>MALIN</td><td>sternum, shoulder, foot</td><td>surveyed points</td><td>geo-referenced</td><td>at points</td><td class="num">2.8&nbsp;km</td></tr>
         <tr><td>xDR Challenge 2025</td><td>phone, chest</td><td>following robot</td><td>local</td><td>no</td><td class="num">15-min tours</td></tr>
         <tr><td>Mobile-GVIO</td><td>phone on a hand-held rig</td><td>LiDAR odometry</td><td>local</td><td>yes</td><td class="num">0.9&nbsp;h</td></tr>
-        <tr class="total ours"><td>This dataset</td><td>low-cost unit, chest</td><td>RTK outdoors; RTK and visual-inertial indoors</td><td>WGS84</td><td>yes</td><td class="num">36.3&nbsp;h</td></tr>
+        <tr class="total ours"><td>This dataset</td><td>low-cost unit, chest</td><td>RTK outdoors; RTK and visual-inertial indoors</td><td>WGS84</td><td>yes</td><td class="num">25.1&nbsp;h</td></tr>
       </tbody>
     </table>
     </div>
@@ -158,12 +158,12 @@
     <h2>Device and recorded streams</h2>
     <div class="split">
       <div>
-        <p>The unit is a KTag: a tag built around an ESP32-S3 microcontroller and worn on the chest. All 14 units carry the same inertial, magnetic and pressure sensors. Its GNSS receiver is a u-blox NEO-F10N. The units that record the outdoor reference carry a u-blox ZED-F9P RTK module in its place; they only collect data, and <a href="#system">ChestNav</a> runs on units with the NEO-F10N.</p>
+        <p>The unit is a KTag: a tag built around an ESP32-S3 microcontroller and worn on the chest. All 18 units carry the same inertial, magnetic and pressure sensors. Its GNSS receiver is a u-blox NEO-F10N. The units that record the outdoor reference carry a u-blox ZED-F9P RTK module in its place; they only collect data, and <a href="#system">ChestNav</a> runs on units with the NEO-F10N.</p>
         <div class="tablewrap">
         <table>
           <thead><tr><th>Stream</th><th>Source</th><th>Rate</th></tr></thead>
           <tbody>
-            <tr><td>Acceleration, angular rate</td><td>Bosch BHI360</td><td>100&nbsp;Hz <span class="muted">(200&nbsp;Hz in 18 recordings)</span></td></tr>
+            <tr><td>Acceleration, angular rate</td><td>Bosch BHI360</td><td>100&nbsp;Hz <span class="muted">(200&nbsp;Hz in 31 recordings)</span></td></tr>
             <tr><td>Magnetic field</td><td>Bosch BMM350</td><td>30 to 50&nbsp;Hz</td></tr>
             <tr><td>Pressure</td><td>Bosch BMP581</td><td>12.5&nbsp;Hz</td></tr>
             <tr><td>Consumer GNSS</td><td>u-blox NEO-F10N of the unit; for units with the RTK module, a phone carried by the wearer</td><td>1&nbsp;Hz</td></tr>
@@ -177,7 +177,7 @@
         </table>
         </div>
         <ul class="facts">
-          <li>Consumer GNSS is recorded separately and is never part of the ground truth. 133 of the 143 recordings have it: 99 from a phone and 34 from the unit.</li>
+          <li>Consumer GNSS is recorded separately and is never part of the ground truth. 86 of the 123 recordings have it: 52 from a phone and 34 from the unit.</li>
           <li>The indoor reference is logged by the chest unit over a serial link, so both share one clock.</li>
           <li>Gyroscope range ±125&nbsp;°/s.</li>
         </ul>
@@ -194,7 +194,7 @@
 <section id="gt">
   <div class="wrap">
     <h2>Ground truth</h2>
-    <p><strong>Outdoors</strong> the reference is built from fixed RTK epochs. Over the 109 outdoor recordings, RTK is fixed in 90.4% of the epochs between the first and the last fix, with a median of 98.6% per recording.</p>
+    <p><strong>Outdoors</strong> the reference is built from fixed RTK epochs. Stretches of more than 30&nbsp;s without a fix are not part of the dataset. Over the 89 outdoor recordings, RTK is fixed in 97.6% of the epochs, with a median of 99.2% per recording; where two or three RTK units were worn together, a fix of any of them counts.</p>
     <p><strong>Indoors</strong> the reference is the position of the RTK and visual-inertial receiver on the chest mount. It has an RTK fix under open sky and continues inside in the same frame. It was compared with a phone tracker at points marked on the floor plan.</p>
 
     <h3>Indoors, against a phone tracker</h3>
@@ -226,26 +226,27 @@
           <caption>Hours and distance are summed over the recordings.</caption>
           <thead><tr><th></th><th class="num">Recordings</th><th class="num">Hours</th><th class="num">km</th></tr></thead>
           <tbody>
-            <tr><td><i class="sw s1"></i>Outdoor</td><td class="num">109</td><td class="num">24.6</td><td class="num">89.5</td></tr>
+            <tr><td><i class="sw s1"></i>Outdoor</td><td class="num">89</td><td class="num">13.4</td><td class="num">60.6</td></tr>
             <tr><td><i class="sw s2"></i>Indoor and mixed</td><td class="num">34</td><td class="num">11.7</td><td class="num">41.6</td></tr>
-            <tr class="total"><td>All</td><td class="num">143</td><td class="num">36.3</td><td class="num">131.1</td></tr>
-            <tr><td class="sub">Test (cross-validation)</td><td class="num">69</td><td class="num">15.9</td><td class="num">57.1</td></tr>
-            <tr><td class="sub">Test only</td><td class="num">3</td><td class="num">1.9</td><td class="num">7.3</td></tr>
-            <tr><td class="sub">Training only</td><td class="num">71</td><td class="num">18.5</td><td class="num">66.7</td></tr>
+            <tr class="total"><td>All</td><td class="num">123</td><td class="num">25.1</td><td class="num">102.2</td></tr>
+            <tr><td class="sub">Test (cross-validation)</td><td class="num">73</td><td class="num">12.6</td><td class="num">46.4</td></tr>
+            <tr><td class="sub">Test only</td><td class="num">11</td><td class="num">3.0</td><td class="num">13.7</td></tr>
+            <tr><td class="sub">Training only</td><td class="num">39</td><td class="num">9.5</td><td class="num">42.0</td></tr>
           </tbody>
         </table>
         </div>
         <ul class="facts">
           <li><b>Indoor and mixed recordings</b> start under open sky, enter a building and leave again, with one to five entries per walk. One walk passes through a roofed market on a single level.</li>
           <li><b>Irregular motion</b>, labelled: backward walking (4 recordings), sidestepping (2), unit rotated by 90° (3) or 180° (2) in its holder.</li>
-          <li><b>Several units on one walk:</b> 16 walks were recorded by two or three units at once (34 recordings).</li>
-          <li><b>Pace:</b> the wearer moves 95% of the time, at a median 1.18&nbsp;m/s. No running.</li>
-          <li><b>Splits:</b> five folds over collection days and multi-unit walks, so a route walked on one day is never in training and test at once. Two walks of December 2026, in the market and by a new wearer, are test only: they are in no training set. Wearers were not recorded per recording, so there is no split by person.</li>
+          <li><b>Running</b>, mixed with walking: 24 recordings of three people (4.5&nbsp;h), up to 3.8&nbsp;m/s.</li>
+          <li><b>Several units on one walk:</b> 18 walks were recorded by two or three units at once (45 recordings).</li>
+          <li><b>Pace:</b> the wearer moves 92% of the time, at a median 1.17&nbsp;m/s; 10% of the moving time is at 2&nbsp;m/s or faster.</li>
+          <li><b>Splits:</b> five folds over collection days and multi-unit walks, so a route walked on one day is never in training and test at once. Two walks of December 2026, in the market and by a new wearer, are test only: they are in no training set. The running recordings are from one afternoon: two runners are in the training sets and the third runner is test only. Wearers were not recorded per recording, so there is no split by person.</li>
         </ul>
       </div>
       <figure>
         <div class="viz" id="hist" role="img" aria-label="Histogram of recording durations, outdoor and indoor"></div>
-        <figcaption><span class="legend"><i class="sw s1"></i>Outdoor</span><span class="legend"><i class="sw s2"></i>Indoor and mixed</span><span class="muted">Duration of the 143 recordings, in 5-minute bins.</span></figcaption>
+        <figcaption><span class="legend"><i class="sw s1"></i>Outdoor</span><span class="legend"><i class="sw s2"></i>Indoor and mixed</span><span class="muted">Duration of the 123 recordings, in 5-minute bins.</span></figcaption>
       </figure>
     </div>
 
@@ -281,37 +282,31 @@
 <section id="benchmark">
   <div class="wrap">
     <h2>Benchmark</h2>
-    <p>Five-fold cross-validation over all 69 test recordings, every kind of motion together: 63 with normal walking, 4 with backward walking and 2 with sidestepping. Errors are computed in the geo-referenced frame, without aligning the estimate to the ground truth. The three test-only recordings are in no training set and have a row of their own.</p>
+    <p>Five-fold cross-validation over the 73 recordings of the folds, every kind of motion together: 67 with normal walking, 4 with backward walking and 2 with sidestepping. Errors are computed in the geo-referenced frame, without aligning the estimate to the ground truth. The 11 test-only recordings are in no training set and have rows of their own. <strong>The networks are being retrained on the 123 recordings of this page; the numbers (TBD) are filled in when training and testing are finished.</strong></p>
     <div class="tablewrap">
     <table class="bench">
       <thead>
         <tr><th>Velocity source</th><th class="num">Parameters</th><th class="num">Velocity RMSE<br><span class="muted">outdoor / indoor, m/s</span></th><th class="num">Drift after 5 min<br><span class="muted">GT heading, m</span></th><th class="num">ATE / RTE<br><span class="muted">heading of the unit, m</span></th></tr>
       </thead>
       <tbody>
-        <tr><td>SR16, int8 <span class="tag">runs on the unit</span></td><td class="num">67 k</td><td class="num">0.072 / 0.089</td><td class="num">3.9</td><td class="num">30.5 / 11.3</td></tr>
-        <tr><td>TCN40, int8</td><td class="num">51 k</td><td class="num">0.071 / 0.087</td><td class="num">3.6</td><td class="num">30.4 / 11.3</td></tr>
-        <tr><td>RoNIN ResNet-18, retrained</td><td class="num">4.6 M</td><td class="num">0.068 / 0.085</td><td class="num">4.3</td><td class="num">30.5 / 11.2</td></tr>
-        <tr><td>RoNIN LSTM, retrained</td><td class="num">217 k</td><td class="num">0.100 / 0.118</td><td class="num">4.3</td><td class="num">30.8 / 11.3</td></tr>
-        <tr><td>RoNIN TCN, retrained</td><td class="num">540 k</td><td class="num">0.090 / 0.108</td><td class="num">3.3</td><td class="num">30.7 / 11.3</td></tr>
-        <tr><td>TLIO-style, retrained</td><td class="num">5.0 M</td><td class="num">0.111 / 0.130</td><td class="num">5.2</td><td class="num">30.9 / 11.4</td></tr>
+        <tr><td>SR16, int8 <span class="tag">runs on the unit</span></td><td class="num">67 k</td><td class="num">TBD</td><td class="num">TBD</td><td class="num">TBD</td></tr>
+        <tr><td>TCN40, int8</td><td class="num">51 k</td><td class="num">TBD</td><td class="num">TBD</td><td class="num">TBD</td></tr>
+        <tr><td>RoNIN ResNet-18, retrained</td><td class="num">4.6 M</td><td class="num">TBD</td><td class="num">TBD</td><td class="num">TBD</td></tr>
+        <tr><td>RoNIN LSTM, retrained</td><td class="num">217 k</td><td class="num">TBD</td><td class="num">TBD</td><td class="num">TBD</td></tr>
+        <tr><td>RoNIN TCN, retrained</td><td class="num">540 k</td><td class="num">TBD</td><td class="num">TBD</td><td class="num">TBD</td></tr>
+        <tr><td>TLIO-style, retrained</td><td class="num">5.0 M</td><td class="num">TBD</td><td class="num">TBD</td><td class="num">TBD</td></tr>
       </tbody>
       <tbody class="group">
-        <tr><td>RoNIN ResNet-18, published weights</td><td class="num">4.6 M</td><td class="num">0.237 / 0.218</td><td class="num">13.1</td><td class="num">34.2 / 12.9</td></tr>
-        <tr><td>Step-based dead reckoning of the unit</td><td class="num">n/a</td><td class="num">0.142 / 0.190</td><td class="num">6.7</td><td class="num">38.9 / 14.2 <sup>a</sup></td></tr>
+        <tr><td>RoNIN ResNet-18, published weights</td><td class="num">4.6 M</td><td class="num">TBD</td><td class="num">TBD</td><td class="num">TBD</td></tr>
+        <tr><td>Step-based dead reckoning of the unit</td><td class="num">n/a</td><td class="num">TBD</td><td class="num">TBD</td><td class="num">TBD</td></tr>
       </tbody>
       <tbody class="group">
-        <tr><td>SR16, int8, on the three test-only recordings</td><td class="num">67 k</td><td class="num">– / 0.086</td><td class="num">5.2</td><td class="num">12.4 / 8.3</td></tr>
+        <tr><td>SR16, int8, on the three walking test-only recordings</td><td class="num">67 k</td><td class="num">TBD</td><td class="num">TBD</td><td class="num">TBD</td></tr>
+        <tr><td>SR16, int8, on the eight running test-only recordings</td><td class="num">67 k</td><td class="num">TBD</td><td class="num">TBD</td><td class="num">TBD</td></tr>
       </tbody>
     </table>
     </div>
-    <p class="note"><sup>a</sup> On 66 recordings: the unit counted too few steps in two normal and one sidestepping recording. Drift is the median over the 49 recordings in which every source reaches the 5-minute mark. ATE and RTE follow the RoNIN code (RTE over 60&nbsp;s): the start position and the initial heading come from the ground truth, the heading after that from the unit; they are the mean over recordings; RMSE is the median over recordings. The int8 networks are calibrated on all recordings of the training part of each fold. The last row is over three recordings of two walks, too few to rank the networks on.</p>
-    <div class="cols3">
-      <article class="card"><h3>Heading limits the accuracy</h3><p>With the heading of the unit the trajectory error is about 30&nbsp;m, whichever trained network gives the velocity. The drift after five minutes, computed with the ground-truth heading, is what separates the networks.</p></article>
-      <article class="card"><h3>Published weights do not transfer</h3><p>A network trained on phone data has a velocity RMSE of 0.237&nbsp;m/s outdoors, against 0.068&nbsp;m/s after retraining on this data. Data from the unit itself are needed.</p></article>
-      <article class="card"><h3>A small network is close</h3><p>A 67 k-parameter network is within 0.007&nbsp;m/s of a ResNet-18 with 69 times more parameters, and fits a microcontroller.</p></article>
-    </div>
-
-    <p class="note">On the backward and sidestepping walks alone, the step-based dead reckoning is 253 and 68&nbsp;m off after five minutes with the ground-truth heading, and the retrained networks 4 to 19&nbsp;m (SR16: 10 and 11&nbsp;m), against 3 to 5&nbsp;m in normal walking. These are three backward and two sidestepping walks, too few to rank the networks on. Recordings with a rotated unit are training-only and not part of the table.</p>
+    <p class="note">Drift is the median over the recordings in which every source reaches the 5-minute mark. ATE and RTE follow the RoNIN code (RTE over 60&nbsp;s): the start position and the initial heading come from the ground truth, the heading after that from the unit; they are the mean over recordings; RMSE is the median over recordings. The int8 networks are calibrated on all recordings of the training part of each fold.</p>
   </div>
 </section>
 
@@ -381,7 +376,7 @@
     <table>
       <thead><tr><th>Version</th><th>Content</th><th>Status</th><th>Link</th></tr></thead>
       <tbody>
-        <tr><td><b>1.0</b></td><td>The dataset described on this page: 143 recordings, raw streams, ground truth with quality flags, building maps, roles and folds.</td><td>In preparation, released with the paper</td><td class="muted">to be announced</td></tr>
+        <tr><td><b>1.0</b></td><td>The dataset described on this page: 123 recordings, raw streams, ground truth with quality flags, building maps, roles and folds.</td><td>In preparation, released with the paper</td><td class="muted">to be announced</td></tr>
       </tbody>
     </table>
     </div>
@@ -433,6 +428,7 @@
     </ul>
     <h3>Changelog</h3>
     <ul class="log">
+      <li><time datetime="2026-12-25">25 Dec 2026</time> Content set to 123 recordings (25.1&nbsp;h), with running recordings of three people. The benchmark numbers are filled in after retraining on this content.</li>
       <li><time datetime="2026-12-23">23 Dec 2026</time> Benchmark rerun on the 143-recording content, with a row for the three test-only recordings.</li>
       <li><time datetime="2026-12-23">23 Dec 2026</time> Video of a live walk from outdoors over several floors, and the track of its map filter floor by floor, added to the ChestNav section.</li>
       <li><time datetime="2026-12-23">23 Dec 2026</time> Content updated to 143 recordings: two walks of December 2026 added as test only (a roofed market, a new wearer). The benchmark will be rerun on this content.</li>
